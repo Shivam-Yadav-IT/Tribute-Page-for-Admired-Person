@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KelvinFlex | Ultimate Temperature Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <main class="converter-app">
+        <div class="converter-card">
+            <div class="card-header">
+                <div class="brand-icon">🌡️</div>
+                <h1>Temp<span class="gradient-text">Master</span></h1>
+                <p class="subtitle">Celsius · Fahrenheit · Kelvin</p>
+            </div>
+
+            <!-- INPUT SECTION -->
+            <div class="input-section">
+                <label class="input-label" for="temperatureInput">Enter temperature value</label>
+                <div class="input-field-group">
+                    <input type="text" id="temperatureInput" placeholder="e.g., 98.6, -40, 0, 273.15" autocomplete="off">
+                    <span class="input-unit-badge" id="dynamicInputUnit">°C</span>
+                </div>
+                <div class="validation-feedback" id="validationMessage"></div>
+            </div>
+
+            <!-- CONVERSION DIRECTION (RADIO BUTTONS) -->
+            <div class="conversion-direction">
+                <span class="direction-title">I am converting <strong>from</strong></span>
+                <div class="radio-group">
+                    <label class="radio-option" data-unit="C">
+                        <input type="radio" name="fromUnit" value="C" checked>
+                        <span class="radio-text">🌡️ Celsius</span>
+                        <span class="small-symbol">°C</span>
+                    </label>
+                    <label class="radio-option" data-unit="F">
+                        <input type="radio" name="fromUnit" value="F">
+                        <span class="radio-text">🔥 Fahrenheit</span>
+                        <span class="small-symbol">°F</span>
+                    </label>
+                    <label class="radio-option" data-unit="K">
+                        <input type="radio" name="fromUnit" value="K">
+                        <span class="radio-text">❄️ Kelvin</span>
+                        <span class="small-symbol">K</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTON -->
+            <button class="convert-button" id="convertBtn">
+                <span>Convert Now</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+
+            <!-- RESULT DISPLAY AREA (Dynamic + Kelvin extra) -->
+            <div class="result-panel" id="resultPanel">
+                <div class="result-header">
+                    <span>⚡ Converted Value</span>
+                    <span class="result-badge">accurate</span>
+                </div>
+                <div class="main-result">
+                    <span class="result-number" id="convertedNumber">—</span>
+                    <span class="result-unit-large" id="convertedUnitLabel">°?</span>
+                </div>
+                <div class="additional-conversions" id="extraConversions">
+                    <!-- Kelvin secondary info will appear here dynamically -->
+                </div>
+            </div>
+
+            <!-- helpful info card -->
+            <div class="info-note">
+                <div class="info-icon">📐</div>
+                <div class="info-text">
+                    <strong>Formulas:</strong> 
+                    <span>°F → °C: (℉ - 32) × 5/9</span> • 
+                    <span>°C → ℉: (℃ × 9/5) + 32</span> • 
+                    <span>K = °C + 273.15</span>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
